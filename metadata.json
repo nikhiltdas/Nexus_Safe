@@ -2,5 +2,7 @@
   "name": "NEXUS SAFE",
   "description": "An interactive, AI-powered campus safety awareness kiosk featuring branching scenario simulations, emergency guidance, micro-lessons, discreet QR resource takeaways, and pre/post pilot impact tracking.",
   "requestFramePermissions": [],
-  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
 }

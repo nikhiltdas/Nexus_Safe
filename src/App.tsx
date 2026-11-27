@@ -169,63 +169,65 @@ export default function App() {
   }
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#F6F8FA] text-slate-900">
+    <div className="min-h-screen flex flex-col kiosk-canvas text-stone-900">
       <TopBar activeTab={activeTab} onSelectTab={setActiveTab} />
 
-      <main className="flex-1 w-full max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 py-5 sm:py-6">
-        {activeTab === 'simulator' && (
-          <ScenarioSimulator
-            key={`sim-${sessionKey}`}
-            onOpenEmergency={() => setActiveTab('help')}
-            onOpenTakeawayQr={() => setQrModalOpen(true)}
-            onGoToImpactQuiz={() => setActiveTab('impact')}
-            onScenarioCompleted={handleScenarioCompleted}
-            completedScenarioIds={persisted.completedScenarioIds}
-          />
-        )}
+      <main className="flex-1 w-full max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 py-5 sm:py-7">
+        <div key={`${activeTab}-${sessionKey}`} className="animate-kiosk-enter">
+            {activeTab === 'simulator' && (
+              <ScenarioSimulator
+                key={`sim-${sessionKey}`}
+                onOpenEmergency={() => setActiveTab('help')}
+                onOpenTakeawayQr={() => setQrModalOpen(true)}
+                onGoToImpactQuiz={() => setActiveTab('impact')}
+                onScenarioCompleted={handleScenarioCompleted}
+                completedScenarioIds={persisted.completedScenarioIds}
+              />
+            )}
 
-        {activeTab === 'learn' && <MicroLessonsView key={`learn-${sessionKey}`} />}
+            {activeTab === 'learn' && <MicroLessonsView key={`learn-${sessionKey}`} />}
 
-        {activeTab === 'assistant' && (
-          <AiAssistantView
-            key={`ai-${sessionKey}`}
-            onOpenEmergency={() => setActiveTab('help')}
-          />
-        )}
+            {activeTab === 'assistant' && (
+              <AiAssistantView
+                key={`ai-${sessionKey}`}
+                onOpenEmergency={() => setActiveTab('help')}
+              />
+            )}
 
-        {activeTab === 'impact' && (
-          <ImpactQuizView
-            key={`impact-${sessionKey}`}
-            preResult={persisted.preResult}
-            postResult={persisted.postResult}
-            onSavePreResult={handleSavePreResult}
-            onSavePostResult={handleSavePostResult}
-            onResetQuizSession={handleResetQuizSession}
-            onOpenTakeawayQr={() => setQrModalOpen(true)}
-            userPilotSubmission={persisted.userPilotSubmission}
-          />
-        )}
+            {activeTab === 'impact' && (
+              <ImpactQuizView
+                key={`impact-${sessionKey}`}
+                preResult={persisted.preResult}
+                postResult={persisted.postResult}
+                onSavePreResult={handleSavePreResult}
+                onSavePostResult={handleSavePostResult}
+                onResetQuizSession={handleResetQuizSession}
+                onOpenTakeawayQr={() => setQrModalOpen(true)}
+                userPilotSubmission={persisted.userPilotSubmission}
+              />
+            )}
 
-        {activeTab === 'help' && (
-          <EmergencyHelpView
-            selectedZone={persisted.selectedZone}
-            onSelectZone={(zone) => setPersisted((prev) => ({ ...prev, selectedZone: zone }))}
-            onOpenTakeawayQr={() => setQrModalOpen(true)}
-          />
-        )}
+            {activeTab === 'help' && (
+              <EmergencyHelpView
+                selectedZone={persisted.selectedZone}
+                onSelectZone={(zone) => setPersisted((prev) => ({ ...prev, selectedZone: zone }))}
+                onOpenTakeawayQr={() => setQrModalOpen(true)}
+              />
+            )}
+        </div>
       </main>
 
-      {/* Quiet, functional kiosk footer — zero ornamental tickers */}
-      <footer className="border-t border-slate-200 bg-white mt-auto">
-        <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs text-slate-600">
+      {/* Quiet, warm kiosk footer */}
+      <footer className="border-t border-stone-200/80 bg-white/75 backdrop-blur-sm mt-auto">
+        <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs text-stone-600">
           <p>
-            NEXUS SAFE Campus Awareness Kiosk · Educational guidance only; in an active emergency dial 911.
+            NEXUS SAFE Campus Awareness Kiosk · Private &amp; educational — in an active emergency, dial 911.
           </p>
-          <div className="flex items-center gap-4 shrink-0">
+          <div className="flex items-center gap-5 shrink-0">
             <button
               type="button"
               onClick={() => setQrModalOpen(true)}
-              className="inline-flex items-center gap-1.5 font-semibold text-teal-800 hover:text-teal-950 whitespace-nowrap cursor-pointer"
+              className="inline-flex items-center gap-1.5 font-semibold text-teal-800 hover:text-teal-950 transition-colors whitespace-nowrap cursor-pointer"
             >
               <QrCode className="w-3.5 h-3.5" aria-hidden="true" />
               <span>Discreet QR Takeaway</span>
@@ -233,7 +235,7 @@ export default function App() {
             <button
               type="button"
               onClick={handleWipeKioskSession}
-              className="inline-flex items-center gap-1.5 font-medium text-slate-600 hover:text-slate-900 whitespace-nowrap cursor-pointer"
+              className="inline-flex items-center gap-1.5 font-medium text-stone-600 hover:text-stone-900 transition-colors whitespace-nowrap cursor-pointer"
             >
               <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
               <span>Clear Session</span>
